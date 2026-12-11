@@ -4,6 +4,12 @@ allow hal_camera_default sysfs_camera_writable:file rw_file_perms;
 get_prop(hal_camera_default, exported_camera_prop);
 
 allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;
+
+# The camera HAL looks up the AIDL graphics allocator on start.
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+
+# The camera HAL toggles /sys/kernel/ems/ecs/enabled while streaming.
+allow hal_camera_default sysfs_ems_writable:file rw_file_perms;
 allow hal_camera_default sysfs_mem_boost_writable:file rw_file_perms;
 
 r_dir_file(hal_camera_default, sysfs_battery);

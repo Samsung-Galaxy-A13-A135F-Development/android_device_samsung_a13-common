@@ -55,6 +55,12 @@
 /sys/devices/platform/11d00000.spi/spi_master/spi1/spi1.[0-2](/.*)/poll_delay                             u:object_r:sysfs_sensors_writable:s0
 /sys/devices/platform/11d00000.spi/spi_master/spi1/spi1.[0-2](/.*)/buffer/enable                          u:object_r:sysfs_sensors_writable:s0
 /sys/devices/platform/11d00000.spi/spi_master/spi1/spi1.[0-2](/.*)/buffer/length                          u:object_r:sysfs_sensors_writable:s0
+
+# The spi1.[0-2](/.*) entries above also match the wakeup nodes of the sensor
+# hub, which system_suspend reads. The generic platform wakeup rule loses to
+# them (shorter literal prefix), so label them explicitly here.
+/sys/devices/platform/11d00000.spi/spi_master/spi1/spi1.0/wakeup(/.*)?                                    u:object_r:sysfs_wakeup:s0
+/sys/devices/platform/11d00000.spi/spi_master/spi1/spi1.0/input/input[0-9]+/wakeup[0-9]+(/.*)?            u:object_r:sysfs_wakeup:s0
 /sys/devices/platform/15c40000.adc(/.*)                                                                   u:object_r:sysfs_iio:s0
 /sys/devices/virtual/input/input[0-9]/enable                                                              u:object_r:sysfs_input_writable:s0
 /sys/devices/virtual/input/input[0-9]/poll_delay                                                          u:object_r:sysfs_input_writable:s0
