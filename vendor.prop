@@ -67,6 +67,7 @@ ro.soc.model=Exynos 850
 
 ## Wi-Fi
 wifi.direct.interface=p2p0
+ro.vendor.wifi.sap.interface=swlan0
 ro.boot.wificountrycode=00
 
 ## Fingerprint
