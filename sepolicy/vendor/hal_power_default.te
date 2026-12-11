@@ -1,3 +1,4 @@
+# Touch boost goes through /sys/devices/virtual/sec/tsp.
 r_dir_file(hal_power_default, sysfs_battery);
 
 allow hal_power_default {
@@ -7,6 +8,7 @@ allow hal_power_default {
     sysfs_gpu_writable
     sysfs_mif_writable
     sysfs_power_writable
+    sysfs_sec_touchscreen_writable
 }:dir r_dir_perms;
 
 allow hal_power_default {
@@ -16,6 +18,7 @@ allow hal_power_default {
     sysfs_gpu_writable
     sysfs_mif_writable
     sysfs_power_writable
+    sysfs_sec_touchscreen_writable
 }:file rw_file_perms;
 
 allow hal_power_default fwk_stats_service:service_manager find;
