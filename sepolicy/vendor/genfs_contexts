@@ -92,3 +92,7 @@ genfscon sysfs /power/cstate_control                                            
 
 # Proc
 genfscon proc /sys/vm/swappiness                                                                                           u:object_r:proc_swappiness:s0
+
+# Panel backlight
+# samsung_slsi labels panel@0 and panel_drv_0, on a13 the node is panel_drv@0.
+genfscon sysfs /devices/platform/panel_drv@0/backlight/panel/brightness                                                 u:object_r:sysfs_backlight_writable:s0

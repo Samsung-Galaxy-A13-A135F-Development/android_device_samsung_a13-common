@@ -1,6 +1,8 @@
-on early-init
+on boot
     chown system radio /sys/class/sec/tsp/cmd
     chmod 0664 /sys/class/sec/tsp/cmd
+    chown system system /sys/class/sec/tsp/enabled
+    chmod 0664 /sys/class/sec/tsp/enabled
 
 service vendor.touch-hal /vendor/bin/hw/vendor.samsung.touch.sysinput-service
     class hal

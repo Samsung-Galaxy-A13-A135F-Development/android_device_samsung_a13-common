@@ -4,4 +4,13 @@ type hal_touchscreen_default_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(hal_touchscreen_default)
 
 # Touchscreen
+# /sys/devices/virtual/sec/tsp and its cmd node are relabelled in this tree's
+# file_contexts, the other nodes (including enabled) keep the samsung_slsi
+# genfscon label sysfs_touchscreen_writable. The service needs both.
+allow hal_touchscreen_default sysfs_sec_touchscreen_writable:dir search;
 allow hal_touchscreen_default sysfs_sec_touchscreen_writable:file rw_file_perms;
+allow hal_touchscreen_default sysfs_touchscreen_writable:file rw_file_perms;
+
+# Panel brightness tells the service that the screen went off: the in-cell
+# touch controller loses power with the panel and needs its firmware reloaded.
+allow hal_touchscreen_default sysfs_backlight_writable:file r_file_perms;
